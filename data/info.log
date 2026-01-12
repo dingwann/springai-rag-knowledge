@@ -1,0 +1,23 @@
+2026-01-12 23:46:15.137‖INFO ‖serverName_IS_UNDEFINED‖43724‖CHINAMI-3U1NACS‖‖o.e.d.DingwanApplication ‖53  ‖Starting DingwanApplication using Java 17.0.17 with PID 43724 (D:\Development\Projects\Java\springai-arg-knowledge\dingwan-rag-app\target\classes started by Administrator in D:\Development\Projects\Java\springai-arg-knowledge)
+2026-01-12 23:46:15.139‖INFO ‖serverName_IS_UNDEFINED‖43724‖CHINAMI-3U1NACS‖‖o.e.d.DingwanApplication ‖658 ‖The following 1 profile is active: "dev"
+2026-01-12 23:46:15.556‖INFO ‖serverName_IS_UNDEFINED‖43724‖CHINAMI-3U1NACS‖‖o.s.d.r.c.RepositoryConfigurationDelegate‖294 ‖Multiple Spring Data modules found, entering strict repository configuration mode
+2026-01-12 23:46:15.558‖INFO ‖serverName_IS_UNDEFINED‖43724‖CHINAMI-3U1NACS‖‖o.s.d.r.c.RepositoryConfigurationDelegate‖145 ‖Bootstrapping Spring Data Redis repositories in DEFAULT mode.
+2026-01-12 23:46:15.575‖INFO ‖serverName_IS_UNDEFINED‖43724‖CHINAMI-3U1NACS‖‖o.s.d.r.c.RepositoryConfigurationDelegate‖213 ‖Finished Spring Data repository scanning in 7 ms. Found 0 Redis repository interfaces.
+2026-01-12 23:46:15.807‖INFO ‖serverName_IS_UNDEFINED‖43724‖CHINAMI-3U1NACS‖‖o.s.b.w.e.t.TomcatWebServer‖111 ‖Tomcat initialized with port 8090 (http)
+2026-01-12 23:46:15.815‖INFO ‖serverName_IS_UNDEFINED‖43724‖CHINAMI-3U1NACS‖‖o.a.c.h.Http11NioProtocol‖168 ‖Initializing ProtocolHandler ["http-nio-8090"]
+2026-01-12 23:46:15.816‖INFO ‖serverName_IS_UNDEFINED‖43724‖CHINAMI-3U1NACS‖‖o.a.c.c.StandardService  ‖168 ‖Starting service [Tomcat]
+2026-01-12 23:46:15.816‖INFO ‖serverName_IS_UNDEFINED‖43724‖CHINAMI-3U1NACS‖‖o.a.c.c.StandardEngine   ‖168 ‖Starting Servlet engine: [Apache Tomcat/10.1.43]
+2026-01-12 23:46:15.858‖INFO ‖serverName_IS_UNDEFINED‖43724‖CHINAMI-3U1NACS‖‖o.a.c.c.C.[.[.[/api]     ‖168 ‖Initializing Spring embedded WebApplicationContext
+2026-01-12 23:46:15.859‖INFO ‖serverName_IS_UNDEFINED‖43724‖CHINAMI-3U1NACS‖‖o.s.b.w.s.c.ServletWebServerApplicationContext‖301 ‖Root WebApplicationContext: initialization completed in 694 ms
+2026-01-12 23:46:16.191‖WARN ‖serverName_IS_UNDEFINED‖43724‖CHINAMI-3U1NACS‖‖config                   ‖613 ‖setKeepAlive setting is deprecated. Use setTcpKeepAlive setting in Config instead.
+2026-01-12 23:46:16.304‖INFO ‖serverName_IS_UNDEFINED‖43724‖CHINAMI-3U1NACS‖‖o.redisson.Version       ‖43  ‖Redisson 4.1.0
+2026-01-12 23:46:16.307‖WARN ‖serverName_IS_UNDEFINED‖43724‖CHINAMI-3U1NACS‖‖config                   ‖613 ‖setKeepAlive setting is deprecated. Use setTcpKeepAlive setting in Config instead.
+2026-01-12 23:46:16.311‖WARN ‖serverName_IS_UNDEFINED‖43724‖CHINAMI-3U1NACS‖‖config                   ‖613 ‖setKeepAlive setting is deprecated. Use setTcpKeepAlive setting in Config instead.
+2026-01-12 23:46:16.469‖INFO ‖serverName_IS_UNDEFINED‖43724‖CHINAMI-3U1NACS‖‖o.r.c.ConnectionsHolder  ‖134 ‖1 connections initialized for 127.0.0.1/127.0.0.1:16379
+2026-01-12 23:46:16.481‖INFO ‖serverName_IS_UNDEFINED‖43724‖CHINAMI-3U1NACS‖‖o.r.c.ConnectionsHolder  ‖134 ‖5 connections initialized for 127.0.0.1/127.0.0.1:16379
+2026-01-12 23:46:16.592‖INFO ‖serverName_IS_UNDEFINED‖43724‖CHINAMI-3U1NACS‖‖o.s.v.b.OptionalValidatorFactoryBean‖48  ‖Failed to set up a Bean Validation provider: jakarta.validation.NoProviderFoundException: Unable to create a Configuration, because no Jakarta Bean Validation provider could be found. Add a provider like Hibernate Validator (RI) to your classpath.
+2026-01-12 23:46:16.936‖INFO ‖serverName_IS_UNDEFINED‖43724‖CHINAMI-3U1NACS‖‖o.a.c.h.Http11NioProtocol‖168 ‖Starting ProtocolHandler ["http-nio-8090"]
+2026-01-12 23:46:16.942‖INFO ‖serverName_IS_UNDEFINED‖43724‖CHINAMI-3U1NACS‖‖o.s.b.w.e.t.TomcatWebServer‖243 ‖Tomcat started on port 8090 (http) with context path '/api'
+2026-01-12 23:46:16.948‖INFO ‖serverName_IS_UNDEFINED‖43724‖CHINAMI-3U1NACS‖‖o.e.d.DingwanApplication ‖59  ‖Started DingwanApplication in 2.127 seconds (process running for 2.479)
+2026-01-12 23:46:49.312‖INFO ‖serverName_IS_UNDEFINED‖43724‖CHINAMI-3U1NACS‖‖o.s.b.w.e.t.GracefulShutdown‖54  ‖Commencing graceful shutdown. Waiting for active requests to complete
+2026-01-12 23:46:49.389‖INFO ‖serverName_IS_UNDEFINED‖43724‖CHINAMI-3U1NACS‖‖o.s.b.w.e.t.GracefulShutdown‖76  ‖Graceful shutdown complete
