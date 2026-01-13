@@ -7,6 +7,6 @@ public interface IAiService {
 
     ChatResponse generate(String model, String userMessage);
 
-    Flux<String> generateStream(String model, String userMessage);
+    Flux<ChatResponse> generateStream(String model, String userMessage);
 
 }

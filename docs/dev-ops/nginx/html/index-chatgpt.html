@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8" />
+    <title>AI Chat（Streaming + Markdown）</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Markdown Parser -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+
+    <!-- XSS Sanitizer（强烈建议） -->
+    <script src="https://cdn.jsdelivr.net/npm/dompurify@3.0.6/dist/purify.min.js"></script>
+
+    <!-- Markdown 基础美化 -->
+    <style>
+        .prose pre {
+            background-color: #0f172a;
+            color: #e5e7eb;
+            padding: 1rem;
+            border-radius: 0.75rem;
+            overflow-x: auto;
+        }
+        .prose code {
+            background-color: #e5e7eb;
+            padding: 0.2rem 0.4rem;
+            border-radius: 0.375rem;
+        }
+    </style>
+</head>
+
+<body class="h-screen flex flex-col bg-gray-100">
+
+<!-- Header -->
+<header class="bg-white shadow px-6 py-4 text-lg font-semibold">
+    AI 对话演示（Spring AI · Streaming）
+</header>
+
+<!-- Chat Container -->
+<main id="chatContainer"
+      class="flex-1 overflow-y-auto px-6 py-4 space-y-4">
+</main>
+
+<!-- Input Area -->
+<footer class="bg-white border-t px-6 py-4 flex gap-3">
+    <input
+            id="userInput"
+            type="text"
+            placeholder="请输入你的问题..."
+            class="flex-1 rounded-lg border px-4 py-2 focus:outline-none focus:ring focus:ring-blue-200"
+    />
+    <button
+            id="sendBtn"
+            class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-2 rounded-lg transition">
+        发送
+    </button>
+</footer>
+
+<script>
+    const chatContainer = document.getElementById('chatContainer');
+    const userInput = document.getElementById('userInput');
+    const sendBtn = document.getElementById('sendBtn');
+
+    // 配置 marked
+    marked.setOptions({
+        breaks: true
+    });
+
+    function scrollToBottom() {
+        chatContainer.scrollTop = chatContainer.scrollHeight;
+    }
+
+    function createMessage(role) {
+        const wrapper = document.createElement('div');
+        wrapper.className = role === 'user'
+            ? 'flex justify-end'
+            : 'flex justify-start';
+
+        const bubble = document.createElement('div');
+        bubble.className = role === 'user'
+            ? 'max-w-xl bg-blue-600 text-white px-4 py-2 rounded-2xl'
+            : 'max-w-xl bg-white px-4 py-2 rounded-2xl shadow prose max-w-none';
+
+        wrapper.appendChild(bubble);
+        chatContainer.appendChild(wrapper);
+        scrollToBottom();
+        return bubble;
+    }
+
+    function sendMessage() {
+        const message = userInput.value.trim();
+        if (!message) return;
+
+        // 用户消息
+        const userBubble = createMessage('user');
+        userBubble.textContent = message;
+        userInput.value = '';
+
+        // Assistant 消息（Markdown 累积）
+        const assistantBubble = createMessage('assistant');
+        let assistantMarkdown = '';
+
+        const model = 'mimo-v2-flash';
+        const apiUrl =
+            `http://localhost:8090/api/generateStream` +
+            `?model=${encodeURIComponent(model)}` +
+            `&userMessage=${encodeURIComponent(message)}`;
+
+        const eventSource = new EventSource(apiUrl);
+
+        eventSource.onmessage = (event) => {
+            try {
+                const data = JSON.parse(event.data);
+                const result = data.result;
+                if (!result) return;
+
+                // 1️⃣ 读取文本（text 可能为空或 null）
+                const chunk = result.output?.text;
+                if (chunk) {
+                    assistantMarkdown += chunk;
+
+                    const html = marked.parse(assistantMarkdown);
+                    assistantBubble.innerHTML = DOMPurify.sanitize(html);
+                    scrollToBottom();
+                }
+
+                // 2️⃣ 判断结束标识
+                if (result.metadata?.finishReason === 'STOP') {
+                    eventSource.close();
+                }
+            } catch (err) {
+                console.error('SSE 数据解析失败:', err);
+            }
+        };
+
+        eventSource.onerror = () => {
+            console.error('SSE 连接异常');
+            eventSource.close();
+        };
+    }
+
+    sendBtn.addEventListener('click', sendMessage);
+
+    userInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+            sendMessage();
+        }
+    });
+</script>
+
+</body>
+</html>

@@ -38,3 +38,5 @@ build/
 ### Mac OS ###
 .DS_Store
 /.idea/
+/dingwan-rag-app/src/main/resources/application-dev.yml
+/data/
